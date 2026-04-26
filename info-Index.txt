@@ -1,0 +1,47 @@
+Aqui está a explicação detalhada de cada parte do seu código, separada por seções:
+## Estrutura HTML (O esqueleto)
+
+* <!DOCTYPE html>: Avisa ao navegador que este é um documento HTML5.
+* <html lang="en">: Início do documento, definindo o idioma como inglês.
+* <head>: Contém informações técnicas que não aparecem na página.
+* <meta charset="UTF-8">: Permite exibir caracteres especiais (como acentos).
+   * <meta name="viewport" ...>: Faz o site se ajustar ao tamanho da tela (celular/PC).
+   * <link rel="stylesheet" href="style.css">: Conecta seu arquivo de estilos CSS.
+   * <title>Lista de Tarefas</title>: Nome que aparece na aba do navegador.
+* <body>: Início do conteúdo visível.
+* <h1> e <p>: Título principal e instrução para o usuário.
+   * <input id="entry" ...>: Campo onde o usuário digita a tarefa. O id serve para o JavaScript localizá-lo.
+   * <div style="margin: 20px 0;">: Um container apenas para dar espaçamento ao botão.
+   * <button onclick="saveData()">: Botão que, ao ser clicado, executa a função de salvar no JavaScript.
+   * <ul id="results"></ul>: Uma lista vazia onde as tarefas aparecerão dinamicamente.
+
+------------------------------
+## Lógica JavaScript (O cérebro)
+Variáveis Globais:
+
+* let todoList = [];: Um array (lista) que guardará todos os objetos das tarefas.
+* let counter = 0;: Um contador para dar um ID único a cada tarefa.
+
+Função saveData():
+
+   1. Pega o que foi digitado no input.
+   2. if (entry.value.trim() === "") return;: Impede de adicionar tarefas vazias.
+   3. Cria um objeto entryObject com ID, o texto digitado e o status done: false.
+   4. todoList.push(entryObject): Adiciona esse objeto na nossa lista.
+   5. Limpa o campo de digitação e chama a função show().
+
+Função show():
+
+   1. Limpa a lista <ul> na tela.
+   2. Usa um forEach para percorrer cada tarefa da lista.
+   3. Cria o HTML de cada item (<li>) com o texto e os três botões (Concluir, Editar, Excluir).
+   4. ul.innerHTML = html: Insere tudo isso de uma vez na página.
+
+Funções de Controle:
+
+* toggleDone(id): Localiza a tarefa pelo ID e inverte o status de done (se estava falso, vira verdadeiro). Isso serve para "riscar" a tarefa.
+* editData(id): Pega o texto da tarefa, joga de volta para o campo de entrada (input) e remove a tarefa antiga da lista para que você a "salve" novamente.
+* deleteData(id): Usa o comando .filter() para criar uma nova lista sem o item que você escolheu excluir.
+
+Você gostaria de ajuda para criar o arquivo style.css e dar um visual moderno para essa lista?
+

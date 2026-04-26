@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Lista de Tarefas</title>
+</head>
+<body>
+   <h1>Criar Lista de Tarefas</h1>
+    <p>Adicione sua tarefa</p>
+    
+    <!-- Entrada de texto -->
+    <input id="entry" type="text" placeholder="Digite aqui..."/>
+    
+    <!-- Botão SALVAR agora entre o input e o texto da lista -->
+    <div style="margin: 20px 0;">
+        <button onclick="saveData()" style="width: 100%; max-width: 300px;">Salvar</button>
+    </div>
+
+    <p>Tarefas a fazer:</p> 
+    <div id="container">
+      <ul id="results"></ul>  
+    </div>
+    <script>
+       let todoList = [];
+let counter = 0;
+
+function saveData() {
+    let entry = document.getElementById("entry");
+    
+    if (entry.value.trim() === "") return;
+    
+    let entryObject = {
+        id: counter,
+        text: entry.value,
+        done: false // Nova propriedade
+    };
+    
+    todoList.push(entryObject);
+    counter++;
+    entry.value = "";                       
+    show();
+}
+
+function show() {
+    let ul = document.getElementById("results");
+    let html = "";
+
+    todoList.forEach(item => {
+        // Define a classe CSS se estiver concluído
+        let textClass = item.done ? "completed-text" : "task-text";
+        let buttonLabel = item.done ? "Desfazer" : "Concluir";
+
+        html += `<li>
+            <span class="${textClass}">${item.text}</span>
+            <button onclick="toggleDone(${item.id})">${buttonLabel}</button>
+            <button onclick="editData(${item.id})">Editar</button>
+            <button onclick="deleteData(${item.id})">Excluir</button>  
+        </li>`;
+    });
+    ul.innerHTML = html;
+}
+
+// Função para marcar/desmarcar como concluído
+function toggleDone(id) {
+    let item = todoList.find(task => task.id === id);
+    if (item) {
+        item.done = !item.done;
+        show();
+    }
+}
+
+function editData(id) {
+    let item = todoList.find(task => task.id === id);
+    if (item) {
+        document.getElementById("entry").value = item.text;
+        deleteData(id); 
+    }
+}
+
+function deleteData(id) {
+    todoList = todoList.filter(item => item.id !== id);
+    show();
+}
+       
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+Aqui está a explicação detalhada de cada bloco e linha do seu CSS:
+## Reset e Tipografia
+
+* * { ... }: O seletor universal aplica as regras a todos os elementos da página.
+* margin: 0; padding: 0;: Remove as margens e espaçamentos internos padrão do navegador.
+   * box-sizing: border-box;: Garante que bordas e preenchimentos não aumentem o tamanho total definido para um elemento.
+   * font-family: ...;: Define a hierarquia de fontes, priorizando a 'Segoe UI'.
+* body { ... }: Estiliza o corpo da página.
+* background-color: #b2be31a5;: Define uma cor de fundo verde-oliva com transparência.
+   * display: flex; flex-direction: column; align-items: center;: Centraliza o conteúdo horizontalmente em uma coluna.
+
+## Títulos e Textos
+
+* h1: Cor azul escura (#2c3e50), margem inferior para desgrudar do texto e peso de fonte negrito moderado.
+* p: Cor cinza médio e margem inferior de 15px.
+
+## Área de Input (#entry)
+
+* #entry: Estilo do campo de digitação.
+* border-radius: 8px;: Bordas arredondadas.
+   * max-width: 300px; width: 100%;: Garante que seja responsivo, mas não passe de 300px.
+   * outline: none;: Remove o contorno padrão azulado do navegador.
+   * transition: border-color 0.3s;: Faz a borda mudar de cor suavemente ao clicar.
+* #entry:focus: Quando o usuário clica para digitar, a borda fica azul (#3498db).
+
+## Botões Gerais
+
+* button:
+* cursor: pointer;: Muda o mouse para a "mãozinha".
+   * transition: ...;: Suaviza a mudança de cor e o efeito de clique.
+* button:active: Quando o botão é pressionado, ele diminui levemente de tamanho (scale(0.96)), simulando um clique físico.
+
+## Botão Salvar
+
+* button[onclick="saveData()"]: Seleciona especificamente o botão que chama a função de salvar.
+* background-color: #2ecc71;: Cor verde.
+* :hover: Quando o mouse passa por cima, o verde fica levemente mais escuro.
+
+## Container da Lista
+
+* #container: O "card" branco que envolve a lista.
+* box-shadow: 0 4px 15px rgba(0,0,0,0.05);: Adiciona uma sombra sutil para dar profundidade.
+* #results: A lista <ul>. list-style: none remove as "bolinhas" padrão da lista.
+
+## Itens da Lista (li)
+
+* li: Cada tarefa da lista.
+* display: flex; justify-content: space-between;: Coloca o texto da tarefa de um lado e os botões do outro.
+   * border-bottom: 1px solid #eee;: Cria uma linha divisória fina entre as tarefas.
+* li:last-child: Remove a linha divisória do último item para não sobrar espaço vazio.
+
+## Botões de Ação (Editar e Excluir)
+
+* button[onclick^="editData"]: Seleciona botões cujo comando começa com "editData". Fundo azul.
+* button[onclick^="deleteData"]: Seleciona botões cujo comando começa com "deleteData". Fundo vermelho.
+
+## Estados da Tarefa (Concluída vs Padrão)
+
+* .completed-text: Estilo para tarefas marcadas como prontas.
+* text-decoration: line-through;: Risca o texto.
+   * color: #bdc3c7;: Deixa o texto cinza claro (apagado).
+* .task-text:
+* flex-grow: 1;: Faz o texto ocupar todo o espaço disponível, empurrando os botões para o canto.
+
+## Botão de Check (Toggle)
+
+* button[onclick^="toggleDone"]: Botão amarelo para alternar o estado da tarefa.
+* .btn-success: Uma classe auxiliar que, se aplicada via JavaScript, muda a cor do botão para um cinza azulado, indicando que a ação de "concluir" foi processada.
+
+Você gostaria de ajuda para criar o JavaScript que faz essas funções (saveData, deleteData, etc) funcionarem?
+
